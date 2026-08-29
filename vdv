@@ -1,0 +1,29 @@
+local Players = game:GetService("Players")
+local LocalPlayer = Players.LocalPlayer
+
+local TARGET_USER_ID = 5584466337
+
+local function applyTargetAvatar()
+    local Character = LocalPlayer.Character or LocalPlayer.CharacterAdded:Wait()
+    local Humanoid = Character:WaitForChild("Humanoid")
+    local HumanoidRootPart = Character:WaitForChild("HumanoidRootPart")
+    
+    pcall(function()
+        local currentPos = HumanoidRootPart.CFrame
+        local description = Players:GetHumanoidDescriptionFromUserId(TARGET_USER_ID)
+        
+        Humanoid:ApplyDescription(description)
+        
+        task.wait(0.1)
+        if LocalPlayer.Character and LocalPlayer.Character:FindFirstChild("HumanoidRootPart") then
+            LocalPlayer.Character.HumanoidRootPart.CFrame = currentPos
+        end
+    end)
+end
+
+applyTargetAvatar()
+
+LocalPlayer.CharacterAdded:Connect(function()
+    task.wait(1)
+    applyTargetAvatar()
+end)
